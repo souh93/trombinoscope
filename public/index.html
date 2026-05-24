@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Fine Shyt Finder — Assomption</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+
+<!-- ── README MODAL ── -->
+<div id="readme-overlay" class="readme-overlay">
+  <div class="readme-box">
+    <button class="readme-close" id="readme-close">✕</button>
+    <div class="readme-inner">
+      <div class="readme-badge">README</div>
+      <h2 class="readme-title">Bienvenue sur ce site de trombinoscope</h2>
+      <div class="readme-content">
+        <p>Ce projet a été créé dans le but de proposer un espace plus moderne, plus pratique et plus agréable pour consulter les photos et les informations liées au trombinoscope scolaire. La création de ce site m'a demandé beaucoup de temps, d'efforts et aussi un certain investissement personnel et financier. C'est pour cela que vos retours sont importants afin de l'améliorer progressivement.</p>
+
+        <h3>Demande d'informations complémentaires</h3>
+        <p>Si quelqu'un souhaite obtenir plus d'informations sur une personne présente dans le trombinoscope, il peut poster une demande en commentaire en indiquant clairement :</p>
+        <p><strong>Nom — Prénom — Classe de la personne concernée — Votre nom/prénom ou un moyen de contact comme Snapchat, Instagram ou autre</strong></p>
+        <p>Je pourrai ensuite vous contacter pour traiter la demande.</p>
+
+        <h3>Respect des personnes voilées</h3>
+        <p>Le sujet qui me tient particulièrement à cœur concerne les femmes voilées.</p>
+        <p>Je ne suis pas musulmane, mais je respecte profondément mes sœurs, leurs choix, leur pudeur et leur droit à être représentées comme elles le souhaitent.</p>
+        <p>Ainsi, les personnes concernées qui souhaitent apparaître voilées sur leur photo peuvent simplement laisser un commentaire en indiquant :</p>
+        <p><strong>Nom — Prénom — Classe en 2025-2026 — Je souhaite être voilée sur ma photo</strong></p>
+        <p>Votre demande sera prise en compte avec respect et sérieux.</p>
+
+        <h3>Vos avis et idées d'amélioration</h3>
+        <p>Vous pouvez proposer des idées pour améliorer le design, rendre la navigation plus simple, mieux organiser les classes, améliorer l'affichage des photos, signaler des erreurs ou suggérer de nouvelles fonctionnalités. Les critiques honnêtes et bien expliquées peuvent vraiment aider à améliorer le projet.</p>
+
+        <h3>Une petite morale importante</h3>
+        <p>Beaucoup de personnes ne se trouvent pas belles ou beaux sur les photos. C'est normal d'avoir des complexes, de ne pas aimer son visage sur une image, ou de se comparer aux autres. Mais il faut se rappeler une chose : nous sommes encore jeunes. Notre visage change, notre style change, notre confiance en nous évolue.</p>
+        <p>La beauté est relative. Elle dépend du regard, du moment, de la lumière, de la confiance, de la personnalité et même de l'attitude. Une photo ne résume jamais une personne.</p>
+
+        <h3>Règles de respect</h3>
+        <p>Merci de ne pas utiliser ce site pour se moquer d'une personne, faire des commentaires humiliants, comparer les gens entre eux, publier des propos racistes, sexistes, religieux haineux ou insultants, ou utiliser les photos d'une manière irrespectueuse.</p>
+        <p>Chaque personne présente sur ce site mérite d'être respectée.</p>
+
+        <h3>Confidentialité et consentement</h3>
+        <p>Si une personne ne souhaite pas apparaître, souhaite modifier une information, ou veut que sa photo soit changée, elle peut le signaler dans les commentaires. Le respect de l'image et de la volonté des personnes passe avant tout.</p>
+
+        <div class="readme-quote">
+          Une photo ne définit pas une personne.<br/>
+          La beauté est subjective.<br/>
+          Le respect, lui, doit être obligatoire.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── COMMENTS MODAL ── -->
+<div id="comments-overlay" class="comments-overlay hidden">
+  <div class="comments-box">
+    <div class="comments-header">
+      <span class="comments-title">💬 Commentaires</span>
+      <button class="comments-close" id="comments-close">✕</button>
+    </div>
+
+    <!-- Formulaire -->
+    <div class="comments-form-wrap">
+      <textarea id="comment-input" class="comment-input" placeholder="Écris ton commentaire… (anonyme, 500 caractères max)" maxlength="500"></textarea>
+      <div class="comment-form-row">
+        <span id="comment-chars" class="comment-chars">0 / 500</span>
+        <button id="btn-post-comment" class="btn btn-primary btn-sm">Poster</button>
+      </div>
+    </div>
+
+    <!-- Liste commentaires -->
+    <div id="comments-list" class="comments-list"></div>
+
+    <!-- Pagination -->
+    <div id="comments-pagination" class="comments-pagination"></div>
+  </div>
+</div>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">🔍</div>
+      <div>
+        <h1>Fine Shyt Finder</h1>
+        <p>ASSOMPTION · 2025-2026</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="btn-readme" id="btn-readme">README</button>
+      <button class="btn-comments" id="btn-comments">💬 Commentaires</button>
+      <div id="data-status" class="data-status">…</div>
+    </div>
+  </div>
+</header>
+
+<div class="app-layout">
+
+  <!-- ── PANNEAU FILTRES ── -->
+  <aside class="filters-panel" id="filters-panel">
+    <div class="filters-panel-header">
+      <span>🎛️ Filtres</span>
+      <button class="btn-reset-all" id="btn-reset-all">✕ Reset</button>
+    </div>
+
+    <div class="fp-section">
+      <div class="fp-title">👤 Sexe</div>
+      <div class="fp-chips">
+        <label class="chip-check"><input type="radio" name="f-sexe" value="F"/><span>👧 Fille</span></label>
+        <label class="chip-check"><input type="radio" name="f-sexe" value="M"/><span>👦 Garçon</span></label>
+      </div>
+    </div>
+
+    <div class="fp-section">
+      <div class="fp-title">🏫 Niveau</div>
+      <div class="fp-chips">
+        <label class="chip-check"><input type="checkbox" name="f-niveau" value="terminale"/><span>Terminale</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-niveau" value="premiere"/><span>1ère</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-niveau" value="seconde"/><span>2nde</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-niveau" value="troisieme"/><span>3ème</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-niveau" value="quatrieme"/><span>4ème</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-niveau" value="cinquieme"/><span>5ème</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-niveau" value="sixieme"/><span>6ème</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-niveau" value="cm2"/><span>CM2</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-niveau" value="cm1"/><span>CM1</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-niveau" value="ce2"/><span>CE2</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-niveau" value="ce1"/><span>CE1</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-niveau" value="cp"/><span>CP</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-niveau" value="multi"/><span>Multi-âges</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-niveau" value="dnmade"/><span>DNMADe</span></label>
+      </div>
+    </div>
+
+    <div class="fp-section">
+      <div class="fp-title">📚 Spécialité</div>
+      <div class="fp-chips">
+        <label class="chip-check"><input type="checkbox" name="f-spec" value="ga"/><span>GA</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-spec" value="gb"/><span>GB</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-spec" value="gta"/><span>GTA</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-spec" value="gtb"/><span>GTB</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-spec" value="gtc"/><span>GTC</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-spec" value="assp"/><span>ASSP</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-spec" value="std2a"/><span>STD2A</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-spec" value="st2s"/><span>ST2S</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-spec" value="stmg"/><span>STMG</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-spec" value="pro"/><span>Pro CV</span></label>
+      </div>
+    </div>
+
+    <div class="fp-section">
+      <div class="fp-title">💇 Cheveux</div>
+      <div class="fp-chips">
+        <label class="chip-check hair-blond"><input type="checkbox" name="f-hair" value="blond"/><span>Blond</span></label>
+        <label class="chip-check hair-chatain"><input type="checkbox" name="f-hair" value="chatain"/><span>Châtain</span></label>
+        <label class="chip-check hair-brun"><input type="checkbox" name="f-hair" value="brun"/><span>Brun</span></label>
+        <label class="chip-check hair-noir"><input type="checkbox" name="f-hair" value="noir"/><span>Noir</span></label>
+        <label class="chip-check hair-roux"><input type="checkbox" name="f-hair" value="roux"/><span>Roux</span></label>
+        <label class="chip-check hair-gris"><input type="checkbox" name="f-hair" value="gris"/><span>Gris/Blanc</span></label>
+        <label class="chip-check hair-sombre"><input type="checkbox" name="f-hair" value="sombre"/><span>Sombre</span></label>
+      </div>
+    </div>
+
+    <div class="fp-section">
+      <div class="fp-title">〰️ Texture</div>
+      <div class="fp-chips">
+        <label class="chip-check"><input type="checkbox" name="f-texture" value="boucle"/><span>Bouclés</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-texture" value="raide"/><span>Raides</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-texture" value="ondule"/><span>Ondulés</span></label>
+      </div>
+    </div>
+
+    <div class="fp-section">
+      <div class="fp-title">↕️ Longueur</div>
+      <div class="fp-chips">
+        <label class="chip-check"><input type="checkbox" name="f-longueur" value="long"/><span>Longs</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-longueur" value="milong"/><span>Mi-longs</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-longueur" value="court"/><span>Courts</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-longueur" value="rases"/><span>Rasés</span></label>
+      </div>
+    </div>
+
+    <div class="fp-section">
+      <div class="fp-title">👓 Lunettes</div>
+      <div class="fp-chips">
+        <label class="chip-check"><input type="radio" name="f-lun" value="oui"/><span>Avec</span></label>
+        <label class="chip-check"><input type="radio" name="f-lun" value="non"/><span>Sans</span></label>
+        <label class="chip-check"><input type="radio" name="f-lun" value="peutetre"/><span>Peut-être</span></label>
+      </div>
+    </div>
+
+    <div class="fp-section">
+      <div class="fp-title">🎨 Teint</div>
+      <div class="fp-chips">
+        <label class="chip-check teint-claire"><input type="checkbox" name="f-teint" value="peau_claire"/><span>Claire</span></label>
+        <label class="chip-check teint-doree"><input type="checkbox" name="f-teint" value="peau_doree"/><span>Dorée</span></label>
+        <label class="chip-check teint-olive"><input type="checkbox" name="f-teint" value="peau_olive"/><span>Olive</span></label>
+        <label class="chip-check teint-mat"><input type="checkbox" name="f-teint" value="peau_mat"/><span>Mat</span></label>
+        <label class="chip-check teint-noire"><input type="checkbox" name="f-teint" value="peau_noire"/><span>Foncée</span></label>
+      </div>
+    </div>
+
+    <div class="fp-section">
+      <div class="fp-title">👁️ Yeux</div>
+      <div class="fp-chips">
+        <label class="chip-check"><input type="checkbox" name="f-yeux" value="bleu"/><span>Bleus</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-yeux" value="vert"/><span>Verts</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-yeux" value="marron"/><span>Marron</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-yeux" value="noir"/><span>Noirs</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-yeux" value="gris"/><span>Gris</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-yeux" value="noisette"/><span>Noisette</span></label>
+      </div>
+    </div>
+
+    <div class="fp-section">
+      <div class="fp-title">🖼️ Photo</div>
+      <div class="fp-chips">
+        <label class="chip-check"><input type="radio" name="f-photo" value="oui"/><span>Avec</span></label>
+        <label class="chip-check"><input type="radio" name="f-photo" value="non"/><span>Sans</span></label>
+      </div>
+    </div>
+
+    <div class="fp-section">
+      <div class="fp-title">🏠 Régime</div>
+      <div class="fp-chips">
+        <label class="chip-check"><input type="checkbox" name="f-regime" value="externe"/><span>Externe</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-regime" value="demi"/><span>Demi-pension</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-regime" value="interne"/><span>Interne</span></label>
+      </div>
+    </div>
+
+    <div class="fp-section">
+      <div class="fp-title">👕 Vêtements</div>
+      <div class="fp-chips">
+        <label class="chip-check"><input type="checkbox" name="f-vcouleur" value="noir"/><span>Noir</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-vcouleur" value="blanc"/><span>Blanc</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-vcouleur" value="bleu"/><span>Bleu</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-vcouleur" value="rouge"/><span>Rouge</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-vcouleur" value="vert"/><span>Vert</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-vcouleur" value="gris"/><span>Gris</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-vcouleur" value="marron"/><span>Beige</span></label>
+        <label class="chip-check"><input type="checkbox" name="f-vcouleur" value="rose"/><span>Rose</span></label>
+      </div>
+    </div>
+
+    <div class="fp-section">
+      <div class="fp-title">🎂 Âge</div>
+      <div class="fp-range">
+        <div class="range-row"><label>Min</label><input type="number" id="f-age-min" min="5" max="25" placeholder="—"/></div>
+        <div class="range-row"><label>Max</label><input type="number" id="f-age-max" min="5" max="25" placeholder="—"/></div>
+      </div>
+    </div>
+
+    <div class="fp-section">
+      <div class="fp-title">📋 Classe exacte</div>
+      <select id="filter-classe" class="fp-select">
+        <option value="">Toutes les classes</option>
+      </select>
+    </div>
+
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main class="app-main">
+
+    <section class="search-section">
+      <div class="search-row">
+        <button class="btn-toggle-filters" id="btn-toggle-filters">⚙️</button>
+        <input type="text" id="search-input" class="search-input"
+          placeholder="Décris la personne… fille blond première avec lunettes"
+          autocomplete="off" spellcheck="false"/>
+        <button id="btn-search" class="btn btn-primary">Rechercher</button>
+        <button id="btn-clear" class="btn btn-secondary" title="Effacer">✕</button>
+      </div>
+      <div id="active-filters" class="active-filters"></div>
+    </section>
+
+    <section class="class-nav-section" id="class-nav-section">
+      <div class="class-nav-title">📚 Parcourir par classe <small>(cliquez pour afficher)</small></div>
+      <div id="class-nav-grid" class="class-nav-grid"></div>
+    </section>
+
+    <section class="results-section">
+      <div id="results-header" class="results-header hidden">
+        <span id="results-count"></span>
+        <span id="results-query"></span>
+        <div class="results-header-right">
+          <select id="sort-select" class="sort-select">
+            <option value="score">Pertinence</option>
+            <option value="nom">Nom A→Z</option>
+            <option value="classe">Classe</option>
+            <option value="age">Âge</option>
+          </select>
+          <button id="btn-back-browse" class="btn btn-secondary btn-sm hidden">← Retour</button>
+        </div>
+      </div>
+      <div id="results-grid" class="results-grid"></div>
+      <div id="no-results" class="no-results hidden">
+        <div>🔎</div><h3>Aucun résultat</h3><p>Essayez avec d'autres critères.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="modal-overlay" class="modal-overlay hidden">
+  <div class="modal-box">
+    <button class="modal-close" id="modal-close">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+<div id="data-sub" style="display:none"></div>
+
+<script src="/js/data.js"></script>
+<script src="/js/search.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
